@@ -48,8 +48,8 @@ sudo apt install -y python3-venv python3-pip
 Buat direktori proyek:
 
 ```bash
-mkdir -p ~/ml2026
-cd ~/ml2026
+mkdir -p ~/mk_ml2026
+cd ~/mk_ml2026
 ```
 
 Buat virtual environment dengan nama `.venv`:
@@ -73,14 +73,14 @@ which python
 Contoh hasil (nama pengguna dapat berbeda):
 
 ```text
-/home/otomasi/ml2026/.venv/bin/python
+/home/otomasi/mk_ml2026/.venv/bin/python
 ```
 
 Terminal biasanya menampilkan awalan `(.venv)` setelah aktivasi.
 
 > **Catatan:** Folder `.venv` tersembunyi karena namanya diawali titik. Gunakan `ls -la` untuk melihatnya di terminal. Jika memakai WinSCP, *refresh* tampilan file setelah membuat file baru.
 >
-> Jika membuka terminal/SSH baru, aktifkan kembali environment dengan `cd ~/ml2026` lalu `source .venv/bin/activate`.
+> Jika membuka terminal/SSH baru, aktifkan kembali environment dengan `cd ~/mk_ml2026` lalu `source .venv/bin/activate`.
 
 ## 3. Menginstal pustaka
 
@@ -102,7 +102,7 @@ Nomor versi bisa berbeda, asalkan tidak muncul pesan kesalahan.
 
 ## 4. Melatih dan menyimpan model Random Forest
 
-Dalam direktori `~/ml2026`, buat file:
+Dalam direktori `~/mk_ml2026`, buat file:
 
 ```bash
 nano test_rf.py
@@ -193,7 +193,7 @@ Model      : Random Forest
 Prediction : Normal
 Latency    : ... ms
 Status     : Success
-Model file : /home/otomasi/ml2026/model_rf.joblib
+Model file : /home/otomasi/mk_ml2026/model_rf.joblib
 ```
 
 Periksa bahwa file model sudah dibuat:
@@ -377,7 +377,7 @@ def index():
 
 ## 7. Menjalankan web server dengan Waitress
 
-Pastikan masih berada di `~/ml2026` dan virtual environment aktif. Jalankan:
+Pastikan masih berada di `~/mk_ml2026` dan virtual environment aktif. Jalankan:
 
 ```bash
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
@@ -417,7 +417,7 @@ Untuk **menghentikan server**, kembali ke terminal Waitress dan tekan **Ctrl+C**
 ## 8. Struktur proyek akhir
 
 ```text
-ml2026/
+mk_ml2026/
 ├── .venv/                # Virtual environment (tersembunyi)
 ├── test_rf.py            # Training dan penyimpanan model
 ├── model_rf.joblib       # File model Random Forest
@@ -428,7 +428,7 @@ ml2026/
 **Urutan menjalankan praktikum dari awal:**
 
 ```bash
-cd ~/ml2026
+cd ~/mk_ml2026
 source .venv/bin/activate
 
 # Jalankan sekali untuk menghasilkan model
